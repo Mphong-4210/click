@@ -87,6 +87,17 @@ And from the command line:
     invoke(copy, args=['foo.txt', 'usr/david/foo.txt', 'usr/mitsuko/foo.txt'])
 ```
 
+An optional argument cannot precede a required variadic argument
+(`nargs=-1, required=True`). The parser cannot tell whether the first value
+belongs to the optional argument or must be kept for the variadic argument.
+Click raises a `TypeError` for this combination. Use an option for the optional
+value instead.
+
+An optional argument can precede an optional variadic argument. Click assigns
+the first value to the optional argument and the remaining values to the
+variadic argument. Use this arrangement sparingly, since the first value always
+goes to the optional argument when one is provided.
+
 ```{admonition} Note on Handling Files
 :class: note
 
